@@ -180,7 +180,7 @@ gmall-offline-warehouse/
 ### 7.2 配置
 
 ```bash
-git clone https://github.com/zkjsbjs/gmall-offline-warehouse.git
+git clone https://github.com/zksjbs/gmall-offline-warehouse.git
 cd gmall-offline-warehouse
 cp scripts/utils/env.sh scripts/utils/env.local.sh   # 本地配置不入 Git
 vi scripts/utils/env.local.sh                        # 填主机、路径、账号
