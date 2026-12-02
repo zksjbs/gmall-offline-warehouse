@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph SRC["数据源层"]
+        L["前端埋点日志<br/>page / event / start / display"]
+        M["MySQL 业务库 gmall<br/>36 张业务表"]
+    end
+
+    subgraph COLLECT["采集层"]
+        F1["Flume<br/>file → Kafka"]
+        MX["Maxwell<br/>binlog → Kafka<br/>增量表"]
+        DX["DataX<br/>MySQL → HDFS<br/>全量表"]
+    end
+
+    subgraph MQ["消息与存储"]
+        K1["Kafka<br/>topic_log"]
+        K2["Kafka<br/>topic_db"]
+        F2["Flume<br/>Kafka → HDFS"]
+        HDFS["HDFS<br/>/origin_data/gmall"]
+    end
+
+    subgraph WAREHOUSE["Hive 数仓（六层）"]
+        ODS["ODS 原始数据层"]
+        DWD["DWD 明细数据层"]
+        DIM["DIM 维度层"]
+        DWS["DWS 轻度汇总层"]
+        DWT["DWT 主题累计层"]
+        ADS["ADS 应用数据层"]
+    end
+
+    subgraph APP["应用与调度"]
+        SCHED["Azkaban / DolphinScheduler"]
+        BI["Superset / ECharts"]
+        DQ["数据质量校验"]
+    end
+
+    L --> F1 --> K1
+    M --> MX --> K2
+    M --> DX --> HDFS
+    K1 --> F2 --> HDFS
+    K2 --> F2 --> HDFS
+    HDFS --> ODS --> DWD --> DWS --> DWT --> ADS
+    DIM -.维度关联.-> DWD
+    DIM -.维度关联.-> DWS
+    SCHED -.驱动.-> WAREHOUSE
+    DQ -.校验.-> WAREHOUSE
+    ADS --> BI

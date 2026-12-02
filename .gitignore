@@ -1,0 +1,49 @@
+# ---------- 本地原始资料（不入库） ----------
+*.docx
+*.doc
+*.pdf
+*.zip
+*.rar
+*.7z
+_extract/
+reference-materials/
+
+# ---------- 密钥与凭据（严禁提交） ----------
+.env
+.env.*
+*.pat
+*token*.txt
+*credential*
+github_token*
+ secrets/
+ !.env.example
+
+# ---------- 构建产物 ----------
+target/
+build/
+*.jar
+*.class
+*.pyc
+__pycache__/
+.venv/
+venv/
+
+# ---------- 日志与临时文件 ----------
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*.bak
+
+# ---------- 编辑器 / 系统 ----------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- WorkBuddy 本地数据 ----------
+.workbuddy/
